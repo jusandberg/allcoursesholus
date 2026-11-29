@@ -127,40 +127,6 @@ module.exports = {
       { label: '16 oz per pound lost', c: C.blueD, detail: 'Drink about 16 oz of fluid for each pound lost during activity.', svg: rect(80, 100, 120, 70, 10, '#d9d2c6') + T(140, 144, '1 lb', { s: 26, c: C.ink, halo: false }) + arrow(220, 135, 290, 135, C.light, { w: 5 }) + rect(310, 60, 90, 160, 20, '#cfe0e8') + T(355, 150, '16 oz', { s: 22, c: C.blueD, halo: false }) + L(240, 280, 'Replace what you lose', C.blueD, 'middle') },
       { label: 'Sports drinks: 6–8%', c: C.goldD, detail: 'During long events, drinks with no more than 6–8% carbohydrate, or juice diluted with water, hydrate better. Stronger drinks can cause cramping.', svg: rect(520, 60, 90, 160, 20, '#f5ecd6') + rect(520, 160, 90, 60, 0, '#e6c98a') + T(565, 150, '6–8%', { s: 20, c: '#7a5f22', halo: false }) + L(640, 280, 'Long events', C.goldD, 'middle') },
       { label: 'Carbs fill glycogen', c: C.deep, detail: 'Carbohydrates are the best way to build muscle glycogen. Teens need energy for metabolism, activity and growth.', svg: L(410, 340, 'Carbohydrate builds muscle glycogen', C.deep, 'middle', 18) }
-    ]),
-
-  'l9-b1': fig('Energy needs in adulthood', '0 0 820 380',
-    line('M80 300 L760 300 M80 300 L80 60', C.muted, 2) + [20, 40, 60, 80].map((a, i) => T(150 + i * 180, 326, a + 's', { s: 16, c: C.muted })).join(''),
-    [
-      { label: 'Slow decline', c: C.rose, detail: 'Metabolic rate drops from early adulthood, by about 2.0% per decade in women and 2.9% in men, mostly from less activity and muscle.', svg: line('M100 100 L740 200', C.rose, 5) + L(740, 190, 'Inactive', C.rose, 'end') },
-      { label: 'Staying active', c: C.deep, detail: 'Staying active slows the decline.', svg: line('M100 100 L740 140', C.deep, 5, 'stroke-dasharray="10 8"') + L(740, 120, 'Active', C.deep, 'end') },
-      { label: 'Estimating REE', c: C.blueD, detail: 'Women: REE = (10 × kg) + (6.25 × cm) − (5 × age) − 161. Multiply by an activity factor (e.g. 1.4 for light activity).', svg: L(90, 40, 'REE (women) = 10×kg + 6.25×cm − 5×age − 161', C.blueD, 'start', 17) },
-      { label: '500 fewer a day', c: C.goldD, detail: 'To lose about 1 lb a week, eat about 500 fewer Calories a day.', svg: L(420, 360, '−500 Cal a day ≈ 1 lb a week', C.goldD, 'middle', 18) }
-    ]),
-
-  'l9-b2': fig('Fat on a 2,000-Calorie day', '0 0 820 300',
-    rect(60, 120, 700, 60, 30, '#eceae4'),
-    [
-      { label: '20–35% from fat', c: C.goldD, detail: 'The adult range for fat is 20–35% of Calories: 400–700 Calories on 2,000.', svg: rect(60 + 700 * .2, 120, 700 * .15, 60, 0, '#e6c98a') + T(60 + 700 * .275, 158, '400–700 Cal', { s: 16, c: '#5f4a1a', halo: false }) + L(60 + 700 * .275, 100, '20–35%', C.goldD, 'middle') },
-      { label: 'Checking a food', c: C.blueD, detail: 'Calories from fat ÷ total Calories × 100 = % of Calories from fat.', svg: L(410, 240, 'fat Calories ÷ total × 100', C.blueD, 'middle') },
-      { label: 'Saturated fat under 20 g', c: C.rose, detail: 'Keep saturated fat under the Daily Value of 20 g on 2,000 Calories.', svg: L(60, 50, 'Saturated fat < 20 g', C.rose) },
-      { label: 'A standard drink', c: C.plumD, detail: 'A standard drink has about 13–15 g of alcohol (about 0.5 oz ethanol). Sugary drinks add a lot of Calories.', svg: L(760, 50, 'Standard drink ≈ 14 g alcohol', C.plumD, 'end') }
-    ]),
-
-  'l10-b2': fig('Energy down, nutrient needs steady', '0 0 820 360',
-    line('M80 300 L760 300', C.muted, 2),
-    [
-      { label: 'Energy needs fall', c: C.goldD, detail: 'Lower activity and slower metabolism cut energy needs by about 70–100 Calories a day each decade.', svg: bar(120, 300, 100, 200, '#e6c98a', 'Age 50', 'Calories', '#7a5f22') + bar(260, 300, 100, 170, '#e6c98a', 'Age 70', '', '#7a5f22') + L(240, 350, '−70 to 100 a decade', C.goldD, 'middle', 18) },
-      { label: 'Nutrient needs stay or rise', c: C.deep, detail: 'Vitamin and mineral needs stay the same or rise, and are hard to meet on fewer than 1,600 Calories a day.', svg: bar(480, 300, 100, 180, '#a3b795', 'Age 50', 'Nutrients', C.deep) + bar(620, 300, 100, 190, '#a3b795', 'Age 70', '', C.deep) + L(600, 350, 'Same or more', C.deep, 'middle', 18) },
-      { label: 'B12 absorption', c: C.blueD, detail: 'Up to 30% have atrophic gastritis: less stomach acid makes it hard to free B12 from food. Supplements for older adults usually have more B12.', svg: L(420, 40, 'Watch B12: less stomach acid', C.blueD, 'middle', 18) }
-    ]),
-
-  'l10-b5': fig('Unplanned weight loss', '0 0 820 340',
-    '',
-    [
-      { label: 'Percent of usual weight', c: C.rose, detail: 'Compare current weight with usual weight: current ÷ usual × 100. Unplanned weight loss is a red flag.', svg: box(410, 80, 520, 70, '#f4ddd6', 'current ÷ usual × 100', '#8a3f33', 26) + L(410, 150, 'e.g. 54 kg ÷ 60 kg × 100 = 90%', C.muted, 'middle', 18) },
-      { label: 'Protein 1.0–1.5 g/kg', c: C.deep, detail: 'Protein needs for older adults are about 1.0–1.5 g per kg of body weight a day.', svg: box(180, 240, 260, 70, '#e4ecdf', 'Protein 1.0–1.5 g/kg', C.deep, 20) },
-      { label: 'Small, frequent meals', c: C.goldD, detail: 'Offer small, frequent meals and snacks with more Calories and protein, a supplement if needed, and gentle strength exercise.', svg: box(410, 240, 180, 70, '#f5ecd6', 'Small, often', '#7a5f22', 20) },
-      { label: 'Strength exercise', c: C.blueD, detail: 'Gentle strength exercise helps rebuild muscle.', svg: box(640, 240, 220, 70, '#e3edf1', 'Gentle strength', C.blueD, 20) }
     ])
+
 };

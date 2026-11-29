@@ -17,7 +17,7 @@ function fromModules(L){const steps=[];
 function write(id,course){const ex=path.join(__dirname,'exams',id+'.json');if(fs.existsSync(ex))course.exams=JSON.parse(fs.readFileSync(ex,'utf8'));fs.writeFileSync(OUT+id+'.js','window.HOLUS_DATA=window.HOLUS_DATA||{};window.HOLUS_DATA['+JSON.stringify(id)+']='+JSON.stringify(course).replace(/<\/script/gi,'<\\/script')+';\n');console.log(id,course.lessons.length,'lessons',(fs.statSync(OUT+id+'.js').size/1024|0)+'KB');}
 // Lessons rebuilt from the Nutrition Counseling textbook live in build/nc-book/lNN.json and replace the older general lessons.
 function ncBook(L,dir='nc-book'){const f=path.join(__dirname,dir,'l'+L.n+'.json');if(!fs.existsSync(f))return L;const B=JSON.parse(fs.readFileSync(f,'utf8'));
- return {...L,kicker:B.kicker||L.kicker,perStepChapter:true,steps:B.steps.map(s=>({id:s.id,chapter:s.title,title:s.title,teach:s.teach,visual:s.visual,keyPoints:s.keyPoints,mnemonic:s.mnemonic,goodToKnow:s.goodToKnow,act:s.act.type==='choice'?{...s.act,options:opts(s.act.options)}:s.act})),flashcards:B.flashcards,quiz:B.quiz};}
+ return {...L,kicker:B.kicker||L.kicker,perStepChapter:true,steps:B.steps.map(s=>({id:s.id,chapter:s.title,title:s.title,highYield:s.highYield,teach:s.teach,visual:s.visual,keyPoints:s.keyPoints,mnemonic:s.mnemonic,goodToKnow:s.goodToKnow,act:s.act.type==='choice'?{...s.act,options:opts(s.act.options)}:s.act})),flashcards:B.flashcards,quiz:B.quiz};}
 (async()=>{
  // NC
  global.window={};eval(fs.readFileSync(D+'nutrition-counseling-education/interactive-content.js','utf8'));

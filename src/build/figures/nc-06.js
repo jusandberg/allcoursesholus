@@ -66,32 +66,6 @@ module.exports = {
     line(`M${PX(0)} 170 L${PX(100)} 170`, C.muted, 2) + [0, 5, 85, 95, 100].map(p => T(PX(p), 200, p === 0 ? '0' : p + 'th', { s: 16, c: C.muted })).join(''),
     PB.map(([n, a, b, c, tc], i) => ({ label: n.split(':')[0], c: tc, detail: n + (i === 2 ? '. Older guides call this “at risk for overweight”.' : '.') + (i === 3 ? ' Up to 90% of overweight teens stay overweight as adults, so early support matters.' : ''),
       svg: rect(PX(a), 100, PX(b) - PX(a), 60, 0, c) + T((PX(a) + PX(b)) / 2, i === 0 ? 250 : 80, n.split(':')[0], { s: 18, c: tc }) })).map((it, i) => { if (i === 3) it.svg = it.svg.replace(/y="80"/, 'y="250"'); return it; }),
-    { hint: 'For teens, BMI is compared with others of the same age and sex.' }),
+    { hint: 'For teens, BMI is compared with others of the same age and sex.' })
 
-  'l9-b3': fig('Where fat is stored', '0 0 840 400',
-    '',
-    [
-      { label: 'Visceral (belly) fat', c: C.rose, detail: 'Fat stored deep in the belly, around the organs. Linked to more health risks. After menopause, fat shifts toward the belly.', svg: ell(220, 200, 170, 140, '#fbf3e6') + ell(220, 200, 150, 122, '#f3d9cb') + [[170, 170], [260, 160], [200, 240], [280, 230], [150, 230]].map(([x, y]) => circ(x, y, 26, '#ebd08c')).join('') + ell(215, 200, 34, 26, '#d48a76') + L(220, 370, 'Visceral: deep, around organs', C.rose, 'middle') },
-      { label: 'Subcutaneous fat', c: C.goldD, detail: 'Fat under the skin, and on the hips and thighs. Not linked to the same risks.', svg: ell(620, 200, 170, 140, '#f5e1a8') + ell(620, 200, 136, 108, '#f3d9cb') + ell(615, 200, 34, 26, '#d48a76') + L(620, 370, 'Subcutaneous: under the skin', C.goldD, 'middle') },
-      { label: 'After menopause', c: C.plumD, detail: 'The drop in estrogen speeds up bone loss, shifts fat toward the belly and raises heart disease risk. Calcium, vitamin D, weight-bearing activity and heart-healthy eating matter more.', svg: L(420, 40, 'Less estrogen: bone loss, belly fat, heart risk', C.plumD, 'middle') }
-    ], { hint: 'Cross-sections of the abdomen.' }),
-
-  'l10-b1': fig('Telomeres shorten with each division', '0 60 820 300',
-    arrow(160, 200, 230, 200, C.light, { w: 4 }) + arrow(340, 200, 410, 200, C.light, { w: 4 }) + arrow(520, 200, 590, 200, C.light, { w: 4 }),
-    [
-      { label: 'Telomeres', c: C.goldD, detail: 'Caps on the ends of chromosomes, a bit like the plastic tips on shoelaces.', svg: chromo(100, 220, 44) + L(100, 330, 'Long caps', C.goldD, 'middle') },
-      { label: 'Shorter each division', c: C.plumD, detail: 'They get shorter every time a cell divides.', svg: chromo(285, 200, 28) + chromo(465, 186, 16) + L(375, 330, 'Shorter each time', C.plumD, 'middle') },
-      { label: 'Hayflick limit', c: C.rose, detail: 'Human cells divide only about 40–60 times, then can no longer divide. This is one programmed aging theory.', svg: chromo(650, 176, 4) + line('M700 120 L760 280 M760 120 L700 280', C.rose, 5) + L(650, 330, '40–60 divisions', C.rose, 'middle') },
-      { label: 'Damage theories', c: C.blueD, detail: 'Other theories blame damage that builds up: free radicals harming cells, and proteins cross-linking when glucose is high.', svg: L(30, 100, 'Also: free radicals, cross-linking', C.blueD) }
-    ]),
-
-  'l10-b3': fig('Signs of dehydration in older adults', '0 0 820 420',
-    circ(260, 210, 140, '#f6ece2') + line('M200 186 q14 -10 28 0 M292 186 q14 -10 28 0', '#8a958c', 4),
-    [
-      { label: 'Confusion', c: C.plumD, detail: 'Confusion can be a sign of dehydration.', svg: Array.from({ length: 3 }, (_, i) => circ(200 + i * 50, 60, 10, '#b49ac0')).join('') + L(540, 70, 'Confusion', C.plumD) + line('M530 64 L310 70', C.plumD, 2) },
-      { label: 'Sunken eyes', c: C.blueD, detail: 'Sunken eyes.', svg: ell(214, 194, 26, 16, '#c9b9c4', 'opacity:.6') + ell(306, 194, 26, 16, '#c9b9c4', 'opacity:.6') + L(540, 170, 'Sunken eyes', C.blueD) + line('M530 164 L336 192', C.blueD, 2) },
-      { label: 'Dry, furrowed tongue', c: C.rose, detail: 'A dry or furrowed tongue.', svg: sh('M226 262 C230 300 290 300 294 262 Z', '#d98f80') + line('M260 268 L260 290', '#b9675a', 3) + L(540, 280, 'Dry, furrowed tongue', C.rose) + line('M530 274 L300 276', C.rose, 2) },
-      { label: 'Slurred speech, weak limbs', c: C.goldD, detail: 'Slurred speech and weakness in the arms or legs.', svg: L(540, 370, 'Slurred speech,', C.goldD) + L(540, 398, 'weak arms or legs', C.goldD) },
-      { label: 'Six or more glasses', c: C.deep, detail: 'Total body water drops and thirst is less reliable with age. Six or more glasses of fluid a day helps.', svg: Array.from({ length: 6 }, (_, i) => rect(40 + i * 40, 380, 28, 34, 6, '#cfe0e8')).join('') }
-    ], { hint: 'Thirst becomes less reliable with age.' })
 };
